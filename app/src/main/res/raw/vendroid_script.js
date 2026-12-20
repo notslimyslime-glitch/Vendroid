@@ -50,57 +50,19 @@
         }
     };
 
-    // Visual-only mobile polish. Discord remains responsible for its native
-    // mobile navigation, drawer state, messages and all interaction behavior.
-    const mobilePolishCss = `
-        :root { color-scheme: dark; -webkit-tap-highlight-color: transparent; }
-        html, body, #app-mount {
-            min-width: 0;
-            width: 100%;
-            min-height: 100%;
-            overscroll-behavior: none;
-        }
-        button, [role="button"], a {
-            -webkit-tap-highlight-color: transparent;
-            touch-action: manipulation;
-        }
-        @media (max-width: 767px) {
-            body { overflow: hidden; }
-            #app-mount {
-                overflow: hidden;
-                background: var(--background-primary, #313338);
-            }
-            [class*="sidebar"] { max-width: min(88vw, 360px); }
-            [class*="channelTextArea"] button,
-            [class*="toolbar"] button,
-            [class*="tabBar"] [role="button"] {
-                min-width: 38px;
-                min-height: 38px;
-            }
-            [class*="channelTextArea"] { border-radius: 18px; }
-            [class*="messageContent"] { overflow-wrap: anywhere; }
-        }
-        @media (min-width: 768px) {
-            #app-mount { min-width: 0; }
-        }
-    `;
+    // Keep Discord's own mobile-web UI unchanged. Only inject Vencord's theme CSS.
+    function injectVencordStyles() {
+        if (document.getElementById("vendroid-vencord-css")) return;
 
-    function injectVendroidStyles() {
-        if (document.getElementById("vendroid-mobile-polish")) return;
-
-        const vencordStyle = document.createElement("style");
-        vencordStyle.textContent = VendroidNative.getVencordCss();
-        document.documentElement.appendChild(vencordStyle);
-
-        const mobileStyle = document.createElement("style");
-        mobileStyle.id = "vendroid-mobile-polish";
-        mobileStyle.textContent = mobilePolishCss;
-        document.documentElement.appendChild(mobileStyle);
+        const style = document.createElement("style");
+        style.id = "vendroid-vencord-css";
+        style.textContent = VendroidNative.getVencordCss();
+        document.documentElement.appendChild(style);
     }
 
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", injectVendroidStyles, { once: true });
+        document.addEventListener("DOMContentLoaded", injectVencordStyles, { once: true });
     } else {
-        injectVendroidStyles();
+        injectVencordStyles();
     }
 })();
